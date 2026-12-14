@@ -6,7 +6,7 @@ A [Kiosk Satellite](https://kiosksatellite.com) plugin that turns the screen off
 
 ### Community Plugins (Recommended)
 
-Once Lights Out is listed in [Community Plugins](https://kiosksatellite.com/plugins/), use the button below to open it in your Kiosk Satellite and install it.
+Use the button below to open it in your Kiosk Satellite and install it.
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=svdhoff/kiosk-satellite-lights-out)
 
