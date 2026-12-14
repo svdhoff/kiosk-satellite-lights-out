@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "lights-out",
+  "name": "Lights Out",
+  "version": "1.2.0",
+  "apiVersion": 1,
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.10",
+  "entryClass": "nl.vandenhoff.lightsout.LightsOutPlugin",
+  "description": "Turns the screen off when the room is dark and back on when there is light. Uses the light sensor, the camera or a Home Assistant sensor, with an optional lamp and sun.",
+  "author": "Stefan van den Hoff",
+  "license": "Apache-2.0",
+  "icon": "icon.png",
+  "capabilities": [
+    "host.read",
+    "host.control",
+    "entities",
+    "camera"
+  ],
+  "settings": [
+    {
+      "key": "source",
+      "type": "select",
+      "title": "Measure with",
+      "default": "Light sensor",
+      "options": [
+        "Light sensor",
+        "Camera",
+        "External sensor"
+      ],
+      "group": "Source",
+      "description": "Light sensor uses the sensor of the device. Camera uses the lens picked in the Camera settings."
+    },
+    {
+      "key": "luxEntity",
+      "type": "entity",
+      "title": "External light sensor",
+      "default": "",
+      "domains": [
+        "sensor"
+      ],
+      "group": "Source",
+      "visibleWhen": {
+        "key": "source",
+        "equals": "External sensor"
+      },
+      "description": "A Home Assistant sensor that reports lux."
+    },
+    {
+      "key": "camOff",
+      "type": "number",
+      "title": "Screen off at or below",
+      "default": 10,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "group": "Camera",
+      "visibleWhen": {
+        "key": "source",
+        "equals": "Camera"
+      },
+      "description": "Average brightness of the camera picture. See Readings for what the camera measures."
+    },
+    {
+      "key": "camOn",
+      "type": "number",
+      "title": "Screen on at or above",
+      "default": 18,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "group": "Camera",
+      "visibleWhen": {
+        "key": "source",
+        "equals": "Camera"
+      }
+    },
+    {
+      "key": "offLux",
+      "type": "number",
+      "input": "field",
+      "title": "Screen off at or below",
+      "default": 3,
+      "min": 0,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "lx",
+      "group": "Light thresholds",
+      "visibleWhen": {
+        "key": "source",
+        "equals": [
+          "Light sensor",
+          "External sensor"
+        ]
+      },
+      "description": "See Readings for what the sensor measures with the light off."
+    },
+    {
+      "key": "onLux",
+      "type": "number",
+      "input": "field",
+      "title": "Screen on at or above",
+      "default": 10,
+      "min": 0,
+      "max": 2000,
+      "step": 0.5,
+      "unit": "lx",
+      "group": "Light thresholds",
+      "visibleWhen": {
+        "key": "source",
+        "equals": [
+          "Light sensor",
+          "External sensor"
+        ]
+      },
+      "description": "Keep this higher than the off value, or the screen may flicker."
+    },
+    {
+      "key": "offDelay",
+      "type": "number",
+      "title": "Wait before turning off",
+      "default": 60,
+      "min": 0,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "group": "Timing"
+    },
+    {
+      "key": "onDelay",
+      "type": "number",
+      "title": "Wait before turning on",
+      "default": 2,
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "group": "Timing"
+    },
+    {
+      "key": "resleep",
+      "type": "number",
+      "title": "Turn off again after a wake",
+      "default": 120,
+      "min": 0,
+      "max": 1800,
+      "step": 30,
+      "unit": "s",
+      "group": "Timing",
+      "description": "When something else wakes the screen in the dark. 0 keeps it on."
+    },
+    {
+      "key": "lampEntity",
+      "type": "entity",
+      "title": "Lamp (optional)",
+      "default": "",
+      "domains": [
+        "light",
+        "switch",
+        "input_boolean",
+        "binary_sensor"
+      ],
+      "group": "Home Assistant",
+      "description": "The screen stays on while this is on."
+    },
+    {
+      "key": "sunEntity",
+      "type": "entity",
+      "title": "Sun (optional)",
+      "default": "",
+      "domains": [
+        "sun",
+        "binary_sensor"
+      ],
+      "group": "Home Assistant",
+      "description": "Choose sun.sun to turn the screen off only after sunset."
+    }
+  ]
+}
