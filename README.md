@@ -37,7 +37,7 @@ The built-in Clock screensaver has **Night mode** with **Turn screen off at nigh
 - In between nothing changes.
 - If something else wakes the screen in the dark, it turns off again after the set time. Touches do not extend that time.
 - The screen is not turned off while an alarm rings or a sunrise alarm runs.
-- Disabling the plugin turns a dark screen back on.
+- Disabling the plugin does not wake a dark screen. Press the power button to turn it on.
 
 ## Light sources
 
